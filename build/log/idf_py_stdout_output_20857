@@ -1,0 +1,37 @@
+[0/1] Re-running CMake...
+-- Building ESP-IDF components for target esp32s3
+-- Project sdkconfig file /home/shiv/esp/r2d2_main/sdkconfig
+-- App "r2d2_main" version: b846572-dirty
+-- Adding linker script /home/shiv/esp/r2d2_main/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script /home/shiv/esp/esp-idf/components/esp_system/ld/esp32s3/sections.ld.in
+-- Adding linker script /home/shiv/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script /home/shiv/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script /home/shiv/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script /home/shiv/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script /home/shiv/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script /home/shiv/esp/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Components: app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp_adc esp_app_format esp_common esp_eth esp_event esp_gdbstub esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_local_ctrl esp_netif esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_system esp_timer esp_wifi espcoredump esptool_py fatfs freertos hal heap http_parser idf_test ieee802154 json log lwip main mbedtls mqtt newlib nvs_flash openthread partition_table perfmon protobuf-c protocomm pthread sdmmc soc spi_flash spiffs tcp_transport touch_element ulp unity usb vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: /home/shiv/esp/esp-idf/components/app_trace /home/shiv/esp/esp-idf/components/app_update /home/shiv/esp/esp-idf/components/bootloader /home/shiv/esp/esp-idf/components/bootloader_support /home/shiv/esp/esp-idf/components/bt /home/shiv/esp/esp-idf/components/cmock /home/shiv/esp/esp-idf/components/console /home/shiv/esp/esp-idf/components/cxx /home/shiv/esp/esp-idf/components/driver /home/shiv/esp/esp-idf/components/efuse /home/shiv/esp/esp-idf/components/esp-tls /home/shiv/esp/esp-idf/components/esp_adc /home/shiv/esp/esp-idf/components/esp_app_format /home/shiv/esp/esp-idf/components/esp_common /home/shiv/esp/esp-idf/components/esp_eth /home/shiv/esp/esp-idf/components/esp_event /home/shiv/esp/esp-idf/components/esp_gdbstub /home/shiv/esp/esp-idf/components/esp_hid /home/shiv/esp/esp-idf/components/esp_http_client /home/shiv/esp/esp-idf/components/esp_http_server /home/shiv/esp/esp-idf/components/esp_https_ota /home/shiv/esp/esp-idf/components/esp_https_server /home/shiv/esp/esp-idf/components/esp_hw_support /home/shiv/esp/esp-idf/components/esp_lcd /home/shiv/esp/esp-idf/components/esp_local_ctrl /home/shiv/esp/esp-idf/components/esp_netif /home/shiv/esp/esp-idf/components/esp_partition /home/shiv/esp/esp-idf/components/esp_phy /home/shiv/esp/esp-idf/components/esp_pm /home/shiv/esp/esp-idf/components/esp_psram /home/shiv/esp/esp-idf/components/esp_ringbuf /home/shiv/esp/esp-idf/components/esp_rom /home/shiv/esp/esp-idf/components/esp_system /home/shiv/esp/esp-idf/components/esp_timer /home/shiv/esp/esp-idf/components/esp_wifi /home/shiv/esp/esp-idf/components/espcoredump /home/shiv/esp/esp-idf/components/esptool_py /home/shiv/esp/esp-idf/components/fatfs /home/shiv/esp/esp-idf/components/freertos /home/shiv/esp/esp-idf/components/hal /home/shiv/esp/esp-idf/components/heap /home/shiv/esp/esp-idf/components/http_parser /home/shiv/esp/esp-idf/components/idf_test /home/shiv/esp/esp-idf/components/ieee802154 /home/shiv/esp/esp-idf/components/json /home/shiv/esp/esp-idf/components/log /home/shiv/esp/esp-idf/components/lwip /home/shiv/esp/r2d2_main/main /home/shiv/esp/esp-idf/components/mbedtls /home/shiv/esp/esp-idf/components/mqtt /home/shiv/esp/esp-idf/components/newlib /home/shiv/esp/esp-idf/components/nvs_flash /home/shiv/esp/esp-idf/components/openthread /home/shiv/esp/esp-idf/components/partition_table /home/shiv/esp/esp-idf/components/perfmon /home/shiv/esp/esp-idf/components/protobuf-c /home/shiv/esp/esp-idf/components/protocomm /home/shiv/esp/esp-idf/components/pthread /home/shiv/esp/esp-idf/components/sdmmc /home/shiv/esp/esp-idf/components/soc /home/shiv/esp/esp-idf/components/spi_flash /home/shiv/esp/esp-idf/components/spiffs /home/shiv/esp/esp-idf/components/tcp_transport /home/shiv/esp/esp-idf/components/touch_element /home/shiv/esp/esp-idf/components/ulp /home/shiv/esp/esp-idf/components/unity /home/shiv/esp/esp-idf/components/usb /home/shiv/esp/esp-idf/components/vfs /home/shiv/esp/esp-idf/components/wear_levelling /home/shiv/esp/esp-idf/components/wifi_provisioning /home/shiv/esp/esp-idf/components/wpa_supplicant /home/shiv/esp/esp-idf/components/xtensa
+-- Configuring done (2.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/shiv/esp/r2d2_main/build
+[1/13] Building C object esp-idf/esp_app_format/CMakeFiles/__idf_esp_app_format.dir/esp_app_desc.c.obj
+[2/13] Linking C static library esp-idf/esp_app_format/libesp_app_format.a
+[3/13] Performing build step for 'bootloader'
+[1/1] cd /home/shiv/esp/r2d2_main/build/bootloader/esp-idf/esptool_py && /home/shiv/.espressif/python_env/idf5.0_py3.14_env/bin/python /home/shiv/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/shiv/esp/r2d2_main/build/bootloader/bootloader.bin
+Bootloader binary size 0x5030 bytes. 0x2fd0 bytes (37%) free.
+[4/13] No install step for 'bootloader'
+[5/13] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_audio.c.obj
+[6/13] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_main.c.obj
+[7/13] Completed 'bootloader'
+[8/13] Linking C static library esp-idf/main/libmain.a
+[9/13] Generating ld/sections.ld
+[10/13] Linking CXX executable r2d2_main.elf
+[11/13] Generating binary image from built executable
+esptool.py v4.7.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated /home/shiv/esp/r2d2_main/build/r2d2_main.bin
+[12/13] cd /home/shiv/esp/r2d2_main/build/esp-idf/esptool_py && /home/shiv/.espressif/python_env/idf5.0_py3.14_env/bin/python /home/shiv/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/shiv/esp/r2d2_main/build/partition_table/partition-table.bin /home/shiv/esp/r2d2_main/build/r2d2_main.bin
+r2d2_main.bin binary size 0x36d50 bytes. Smallest app partition is 0x100000 bytes. 0xc92b0 bytes (79%) free.

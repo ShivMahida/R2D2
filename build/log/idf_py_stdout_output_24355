@@ -1,0 +1,293 @@
+[1/9] Performing build step for 'bootloader'
+[1/1] cd /home/shiv/esp/r2d2_main/build/bootloader/esp-idf/esptool_py && /home/shiv/.espressif/python_env/idf5.0_py3.14_env/bin/python /home/shiv/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/shiv/esp/r2d2_main/build/bootloader/bootloader.bin
+Bootloader binary size 0x5030 bytes. 0x2fd0 bytes (37%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_main.c.obj
+FAILED: [code=1] esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_main.c.obj 
+/home/shiv/.espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/xtensa-esp32s3-elf-gcc -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DUNITY_INCLUDE_CONFIG_H -I/home/shiv/esp/r2d2_main/build/config -I/home/shiv/esp/r2d2_main/main -I/home/shiv/esp/esp-idf/components/newlib/platform_include -I/home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include -I/home/shiv/esp/esp-idf/components/freertos/esp_additions/include/freertos -I/home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -I/home/shiv/esp/esp-idf/components/freertos/esp_additions/include -I/home/shiv/esp/esp-idf/components/esp_hw_support/include -I/home/shiv/esp/esp-idf/components/esp_hw_support/include/soc -I/home/shiv/esp/esp-idf/components/esp_hw_support/include/soc/esp32s3 -I/home/shiv/esp/esp-idf/components/esp_hw_support/port/esp32s3/. -I/home/shiv/esp/esp-idf/components/esp_hw_support/port/esp32s3/private_include -I/home/shiv/esp/esp-idf/components/heap/include -I/home/shiv/esp/esp-idf/components/log/include -I/home/shiv/esp/esp-idf/components/soc/include -I/home/shiv/esp/esp-idf/components/soc/esp32s3/. -I/home/shiv/esp/esp-idf/components/soc/esp32s3/include -I/home/shiv/esp/esp-idf/components/hal/esp32s3/include -I/home/shiv/esp/esp-idf/components/hal/include -I/home/shiv/esp/esp-idf/components/hal/platform_port/include -I/home/shiv/esp/esp-idf/components/esp_rom/include -I/home/shiv/esp/esp-idf/components/esp_rom/include/esp32s3 -I/home/shiv/esp/esp-idf/components/esp_rom/esp32s3 -I/home/shiv/esp/esp-idf/components/esp_common/include -I/home/shiv/esp/esp-idf/components/esp_system/include -I/home/shiv/esp/esp-idf/components/esp_system/port/soc -I/home/shiv/esp/esp-idf/components/esp_system/port/include/private -I/home/shiv/esp/esp-idf/components/xtensa/include -I/home/shiv/esp/esp-idf/components/xtensa/esp32s3/include -I/home/shiv/esp/esp-idf/components/lwip/include -I/home/shiv/esp/esp-idf/components/lwip/include/apps -I/home/shiv/esp/esp-idf/components/lwip/include/apps/sntp -I/home/shiv/esp/esp-idf/components/lwip/lwip/src/include -I/home/shiv/esp/esp-idf/components/lwip/port/esp32/include -I/home/shiv/esp/esp-idf/components/lwip/port/esp32/include/arch -I/home/shiv/esp/esp-idf/components/esp_ringbuf/include -I/home/shiv/esp/esp-idf/components/efuse/include -I/home/shiv/esp/esp-idf/components/efuse/esp32s3/include -I/home/shiv/esp/esp-idf/components/driver/include -I/home/shiv/esp/esp-idf/components/driver/deprecated -I/home/shiv/esp/esp-idf/components/driver/esp32s3/include -I/home/shiv/esp/esp-idf/components/esp_pm/include -I/home/shiv/esp/esp-idf/components/mbedtls/port/include -I/home/shiv/esp/esp-idf/components/mbedtls/mbedtls/include -I/home/shiv/esp/esp-idf/components/mbedtls/mbedtls/library -I/home/shiv/esp/esp-idf/components/mbedtls/esp_crt_bundle/include -I/home/shiv/esp/esp-idf/components/esp_app_format/include -I/home/shiv/esp/esp-idf/components/bootloader_support/include -I/home/shiv/esp/esp-idf/components/bootloader_support/bootloader_flash/include -I/home/shiv/esp/esp-idf/components/esp_partition/include -I/home/shiv/esp/esp-idf/components/app_update/include -I/home/shiv/esp/esp-idf/components/spi_flash/include -I/home/shiv/esp/esp-idf/components/pthread/include -I/home/shiv/esp/esp-idf/components/esp_timer/include -I/home/shiv/esp/esp-idf/components/app_trace/include -I/home/shiv/esp/esp-idf/components/esp_event/include -I/home/shiv/esp/esp-idf/components/nvs_flash/include -I/home/shiv/esp/esp-idf/components/esp_phy/include -I/home/shiv/esp/esp-idf/components/esp_phy/esp32s3/include -I/home/shiv/esp/esp-idf/components/vfs/include -I/home/shiv/esp/esp-idf/components/esp_netif/include -I/home/shiv/esp/esp-idf/components/wpa_supplicant/include -I/home/shiv/esp/esp-idf/components/wpa_supplicant/port/include -I/home/shiv/esp/esp-idf/components/wpa_supplicant/esp_supplicant/include -I/home/shiv/esp/esp-idf/components/esp_wifi/include -I/home/shiv/esp/esp-idf/components/unity/include -I/home/shiv/esp/esp-idf/components/unity/unity/src -I/home/shiv/esp/esp-idf/components/cmock/CMock/src -I/home/shiv/esp/esp-idf/components/console -I/home/shiv/esp/esp-idf/components/http_parser -I/home/shiv/esp/esp-idf/components/esp-tls -I/home/shiv/esp/esp-idf/components/esp-tls/esp-tls-crypto -I/home/shiv/esp/esp-idf/components/esp_adc/include -I/home/shiv/esp/esp-idf/components/esp_adc/interface -I/home/shiv/esp/esp-idf/components/esp_adc/esp32s3/include -I/home/shiv/esp/esp-idf/components/esp_adc/deprecated/include -I/home/shiv/esp/esp-idf/components/esp_eth/include -I/home/shiv/esp/esp-idf/components/esp_gdbstub/include -I/home/shiv/esp/esp-idf/components/esp_gdbstub/xtensa -I/home/shiv/esp/esp-idf/components/esp_gdbstub/esp32s3 -I/home/shiv/esp/esp-idf/components/esp_hid/include -I/home/shiv/esp/esp-idf/components/tcp_transport/include -I/home/shiv/esp/esp-idf/components/esp_http_client/include -I/home/shiv/esp/esp-idf/components/esp_http_server/include -I/home/shiv/esp/esp-idf/components/esp_https_ota/include -I/home/shiv/esp/esp-idf/components/esp_lcd/include -I/home/shiv/esp/esp-idf/components/esp_lcd/interface -I/home/shiv/esp/esp-idf/components/protobuf-c/protobuf-c -I/home/shiv/esp/esp-idf/components/protocomm/include/common -I/home/shiv/esp/esp-idf/components/protocomm/include/security -I/home/shiv/esp/esp-idf/components/protocomm/include/transports -I/home/shiv/esp/esp-idf/components/esp_local_ctrl/include -I/home/shiv/esp/esp-idf/components/esp_psram/include -I/home/shiv/esp/esp-idf/components/espcoredump/include -I/home/shiv/esp/esp-idf/components/espcoredump/include/port/xtensa -I/home/shiv/esp/esp-idf/components/wear_levelling/include -I/home/shiv/esp/esp-idf/components/sdmmc/include -I/home/shiv/esp/esp-idf/components/fatfs/diskio -I/home/shiv/esp/esp-idf/components/fatfs/vfs -I/home/shiv/esp/esp-idf/components/fatfs/src -I/home/shiv/esp/esp-idf/components/idf_test/include -I/home/shiv/esp/esp-idf/components/idf_test/include/esp32s3 -I/home/shiv/esp/esp-idf/components/ieee802154/include -I/home/shiv/esp/esp-idf/components/json/cJSON -I/home/shiv/esp/esp-idf/components/mqtt/esp-mqtt/include -I/home/shiv/esp/esp-idf/components/perfmon/include -I/home/shiv/esp/esp-idf/components/spiffs/include -I/home/shiv/esp/esp-idf/components/touch_element/include -I/home/shiv/esp/esp-idf/components/ulp/ulp_common/include -I/home/shiv/esp/esp-idf/components/ulp/ulp_common/include/esp32s3 -I/home/shiv/esp/esp-idf/components/usb/include -I/home/shiv/esp/esp-idf/components/wifi_provisioning/include -mlongcalls  -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=deprecated-declarations -Wextra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Og -fmacro-prefix-map=/home/shiv/esp/r2d2_main=. -fmacro-prefix-map=/home/shiv/esp/esp-idf=/IDF -fstrict-volatile-bitfields -Wno-error=unused-but-set-variable -fno-jump-tables -fno-tree-switch-conversion -DconfigENABLE_FREERTOS_DEBUG_OCDAWARE=1 -std=gnu17 -Wno-old-style-declaration -D_GNU_SOURCE -DIDF_VER=\"v5.0.2\" -DESP_PLATFORM -D_POSIX_READER_WRITER_LOCKS -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_main.c.obj -MF esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_main.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/r2d2_main.c.obj -c /home/shiv/esp/r2d2_main/main/r2d2_main.c
+/home/shiv/esp/r2d2_main/main/r2d2_main.c: In function 'init_servo':
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:20:5: error: unknown type name 'ledc_timer_config_t'
+   20 |     ledc_timer_config_t servo_timer = {
+      |     ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:21:9: error: field name not in record or union initializer
+   21 |         .speed_mode       = SERVO_LEDC_MODE,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:21:9: note: (near initialization for 'servo_timer')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:10:25: error: 'LEDC_LOW_SPEED_MODE' undeclared (first use in this function)
+   10 | #define SERVO_LEDC_MODE LEDC_LOW_SPEED_MODE
+      |                         ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:21:29: note: in expansion of macro 'SERVO_LEDC_MODE'
+   21 |         .speed_mode       = SERVO_LEDC_MODE,
+      |                             ^~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:10:25: note: each undeclared identifier is reported only once for each function it appears in
+   10 | #define SERVO_LEDC_MODE LEDC_LOW_SPEED_MODE
+      |                         ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:21:29: note: in expansion of macro 'SERVO_LEDC_MODE'
+   21 |         .speed_mode       = SERVO_LEDC_MODE,
+      |                             ^~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:22:9: error: field name not in record or union initializer
+   22 |         .timer_num        = SERVO_LEDC_TIMER,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:22:9: note: (near initialization for 'servo_timer')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:9:26: error: 'LEDC_TIMER_1' undeclared (first use in this function)
+    9 | #define SERVO_LEDC_TIMER LEDC_TIMER_1
+      |                          ^~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:22:29: note: in expansion of macro 'SERVO_LEDC_TIMER'
+   22 |         .timer_num        = SERVO_LEDC_TIMER,
+      |                             ^~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:9:26: warning: excess elements in scalar initializer
+    9 | #define SERVO_LEDC_TIMER LEDC_TIMER_1
+      |                          ^~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:22:29: note: in expansion of macro 'SERVO_LEDC_TIMER'
+   22 |         .timer_num        = SERVO_LEDC_TIMER,
+      |                             ^~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:9:26: note: (near initialization for 'servo_timer')
+    9 | #define SERVO_LEDC_TIMER LEDC_TIMER_1
+      |                          ^~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:22:29: note: in expansion of macro 'SERVO_LEDC_TIMER'
+   22 |         .timer_num        = SERVO_LEDC_TIMER,
+      |                             ^~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:23:9: error: field name not in record or union initializer
+   23 |         .duty_resolution  = SERVO_LEDC_DUTY_RES,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:23:9: note: (near initialization for 'servo_timer')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:11:29: error: 'LEDC_TIMER_11_BIT' undeclared (first use in this function)
+   11 | #define SERVO_LEDC_DUTY_RES LEDC_TIMER_11_BIT
+      |                             ^~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:23:29: note: in expansion of macro 'SERVO_LEDC_DUTY_RES'
+   23 |         .duty_resolution  = SERVO_LEDC_DUTY_RES,
+      |                             ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:11:29: warning: excess elements in scalar initializer
+   11 | #define SERVO_LEDC_DUTY_RES LEDC_TIMER_11_BIT
+      |                             ^~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:23:29: note: in expansion of macro 'SERVO_LEDC_DUTY_RES'
+   23 |         .duty_resolution  = SERVO_LEDC_DUTY_RES,
+      |                             ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:11:29: note: (near initialization for 'servo_timer')
+   11 | #define SERVO_LEDC_DUTY_RES LEDC_TIMER_11_BIT
+      |                             ^~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:23:29: note: in expansion of macro 'SERVO_LEDC_DUTY_RES'
+   23 |         .duty_resolution  = SERVO_LEDC_DUTY_RES,
+      |                             ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:24:9: error: field name not in record or union initializer
+   24 |         .freq_hz          = SERVO_LEDC_FREQ,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:24:9: note: (near initialization for 'servo_timer')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:12:25: warning: excess elements in scalar initializer
+   12 | #define SERVO_LEDC_FREQ 50
+      |                         ^~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:24:29: note: in expansion of macro 'SERVO_LEDC_FREQ'
+   24 |         .freq_hz          = SERVO_LEDC_FREQ,
+      |                             ^~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:12:25: note: (near initialization for 'servo_timer')
+   12 | #define SERVO_LEDC_FREQ 50
+      |                         ^~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:24:29: note: in expansion of macro 'SERVO_LEDC_FREQ'
+   24 |         .freq_hz          = SERVO_LEDC_FREQ,
+      |                             ^~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:25:9: error: field name not in record or union initializer
+   25 |         .clk_cfg          = LEDC_AUTO_CLK
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:25:9: note: (near initialization for 'servo_timer')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:25:29: error: 'LEDC_AUTO_CLK' undeclared (first use in this function)
+   25 |         .clk_cfg          = LEDC_AUTO_CLK
+      |                             ^~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:25:29: warning: excess elements in scalar initializer
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:25:29: note: (near initialization for 'servo_timer')
+In file included from /home/shiv/esp/esp-idf/components/esp_hw_support/include/esp_intr_alloc.h:11,
+                 from /home/shiv/esp/esp-idf/components/esp_hw_support/include/esp_cpu.h:20,
+                 from /home/shiv/esp/esp-idf/components/esp_hw_support/include/spinlock.h:11,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:74,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/portable.h:58,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:70,
+                 from /home/shiv/esp/r2d2_main/main/r2d2_main.c:2:
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:27:21: error: implicit declaration of function 'ledc_timer_config' [-Werror=implicit-function-declaration]
+   27 |     ESP_ERROR_CHECK(ledc_timer_config(&servo_timer));
+      |                     ^~~~~~~~~~~~~~~~~
+/home/shiv/esp/esp-idf/components/esp_common/include/esp_err.h:117:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  117 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:30:5: error: unknown type name 'ledc_channel_config_t'
+   30 |     ledc_channel_config_t servo_channel = {
+      |     ^~~~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:31:9: error: field name not in record or union initializer
+   31 |         .speed_mode     = SERVO_LEDC_MODE,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:31:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:32:9: error: field name not in record or union initializer
+   32 |         .channel        = SERVO_CHANNEL,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:32:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:13:23: error: 'LEDC_CHANNEL_2' undeclared (first use in this function)
+   13 | #define SERVO_CHANNEL LEDC_CHANNEL_2
+      |                       ^~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:32:27: note: in expansion of macro 'SERVO_CHANNEL'
+   32 |         .channel        = SERVO_CHANNEL,
+      |                           ^~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:13:23: warning: excess elements in scalar initializer
+   13 | #define SERVO_CHANNEL LEDC_CHANNEL_2
+      |                       ^~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:32:27: note: in expansion of macro 'SERVO_CHANNEL'
+   32 |         .channel        = SERVO_CHANNEL,
+      |                           ^~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:13:23: note: (near initialization for 'servo_channel')
+   13 | #define SERVO_CHANNEL LEDC_CHANNEL_2
+      |                       ^~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:32:27: note: in expansion of macro 'SERVO_CHANNEL'
+   32 |         .channel        = SERVO_CHANNEL,
+      |                           ^~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:33:9: error: field name not in record or union initializer
+   33 |         .timer_sel      = SERVO_LEDC_TIMER,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:33:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:9:26: warning: excess elements in scalar initializer
+    9 | #define SERVO_LEDC_TIMER LEDC_TIMER_1
+      |                          ^~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:33:27: note: in expansion of macro 'SERVO_LEDC_TIMER'
+   33 |         .timer_sel      = SERVO_LEDC_TIMER,
+      |                           ^~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:9:26: note: (near initialization for 'servo_channel')
+    9 | #define SERVO_LEDC_TIMER LEDC_TIMER_1
+      |                          ^~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:33:27: note: in expansion of macro 'SERVO_LEDC_TIMER'
+   33 |         .timer_sel      = SERVO_LEDC_TIMER,
+      |                           ^~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:34:9: error: field name not in record or union initializer
+   34 |         .intr_type      = LEDC_INTR_DISABLE,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:34:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:34:27: error: 'LEDC_INTR_DISABLE' undeclared (first use in this function); did you mean 'ESP_INTR_DISABLE'?
+   34 |         .intr_type      = LEDC_INTR_DISABLE,
+      |                           ^~~~~~~~~~~~~~~~~
+      |                           ESP_INTR_DISABLE
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:34:27: warning: excess elements in scalar initializer
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:34:27: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:35:9: error: field name not in record or union initializer
+   35 |         .gpio_num       = SERVO_GOTO_PIN,
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:35:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:8:24: warning: excess elements in scalar initializer
+    8 | #define SERVO_GOTO_PIN 8
+      |                        ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:35:27: note: in expansion of macro 'SERVO_GOTO_PIN'
+   35 |         .gpio_num       = SERVO_GOTO_PIN,
+      |                           ^~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:8:24: note: (near initialization for 'servo_channel')
+    8 | #define SERVO_GOTO_PIN 8
+      |                        ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:35:27: note: in expansion of macro 'SERVO_GOTO_PIN'
+   35 |         .gpio_num       = SERVO_GOTO_PIN,
+      |                           ^~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:36:9: error: field name not in record or union initializer
+   36 |         .duty           = 153, // Default boot position to center (~90 degrees)
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:36:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:36:27: warning: excess elements in scalar initializer
+   36 |         .duty           = 153, // Default boot position to center (~90 degrees)
+      |                           ^~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:36:27: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:37:9: error: field name not in record or union initializer
+   37 |         .hpoint         = 0
+      |         ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:37:9: note: (near initialization for 'servo_channel')
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:37:27: warning: excess elements in scalar initializer
+   37 |         .hpoint         = 0
+      |                           ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:37:27: note: (near initialization for 'servo_channel')
+In file included from /home/shiv/esp/esp-idf/components/esp_hw_support/include/esp_intr_alloc.h:11,
+                 from /home/shiv/esp/esp-idf/components/esp_hw_support/include/esp_cpu.h:20,
+                 from /home/shiv/esp/esp-idf/components/esp_hw_support/include/spinlock.h:11,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:74,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/portable.h:58,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:70,
+                 from /home/shiv/esp/r2d2_main/main/r2d2_main.c:2:
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:39:21: error: implicit declaration of function 'ledc_channel_config' [-Werror=implicit-function-declaration]
+   39 |     ESP_ERROR_CHECK(ledc_channel_config(&servo_channel));
+      |                     ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/esp-idf/components/esp_common/include/esp_err.h:117:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  117 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:40:21: error: implicit declaration of function 'ledc_update_duty' [-Werror=implicit-function-declaration]
+   40 |     ESP_ERROR_CHECK(ledc_update_duty(SERVO_LEDC_MODE, SERVO_CHANNEL));
+      |                     ^~~~~~~~~~~~~~~~
+/home/shiv/esp/esp-idf/components/esp_common/include/esp_err.h:117:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  117 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+In file included from /home/shiv/esp/r2d2_main/main/r2d2_main.c:4:
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:42:14: error: 'TAG' undeclared (first use in this function)
+   42 |     ESP_LOGI(TAG, "Dome servo tracking initialization complete.");
+      |              ^~~
+/home/shiv/esp/esp-idf/components/log/include/esp_log.h:410:81: note: in definition of macro 'ESP_LOG_LEVEL'
+  410 |         if (level==ESP_LOG_ERROR )          { esp_log_write(ESP_LOG_ERROR,      tag, LOG_FORMAT(E, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                                 ^~~
+/home/shiv/esp/esp-idf/components/log/include/esp_log.h:342:38: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  342 | #define ESP_LOGI( tag, format, ... ) ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO,    tag, format, ##__VA_ARGS__)
+      |                                      ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:42:5: note: in expansion of macro 'ESP_LOGI'
+   42 |     ESP_LOGI(TAG, "Dome servo tracking initialization complete.");
+      |     ^~~~~~~~
+In file included from /home/shiv/esp/esp-idf/components/esp_hw_support/include/esp_intr_alloc.h:11,
+                 from /home/shiv/esp/esp-idf/components/esp_hw_support/include/esp_cpu.h:20,
+                 from /home/shiv/esp/esp-idf/components/esp_hw_support/include/spinlock.h:11,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:74,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/portable.h:58,
+                 from /home/shiv/esp/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:70,
+                 from /home/shiv/esp/r2d2_main/main/r2d2_main.c:2:
+/home/shiv/esp/r2d2_main/main/r2d2_main.c: In function 'set_dome_angle':
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:50:21: error: implicit declaration of function 'ledc_set_duty' [-Werror=implicit-function-declaration]
+   50 |     ESP_ERROR_CHECK(ledc_set_duty(SERVO_LEDC_MODE, SERVO_CHANNEL, target_duty));
+      |                     ^~~~~~~~~~~~~
+/home/shiv/esp/esp-idf/components/esp_common/include/esp_err.h:117:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  117 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:10:25: error: 'LEDC_LOW_SPEED_MODE' undeclared (first use in this function)
+   10 | #define SERVO_LEDC_MODE LEDC_LOW_SPEED_MODE
+      |                         ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/esp-idf/components/esp_common/include/esp_err.h:117:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  117 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:50:35: note: in expansion of macro 'SERVO_LEDC_MODE'
+   50 |     ESP_ERROR_CHECK(ledc_set_duty(SERVO_LEDC_MODE, SERVO_CHANNEL, target_duty));
+      |                                   ^~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:13:23: error: 'LEDC_CHANNEL_2' undeclared (first use in this function)
+   13 | #define SERVO_CHANNEL LEDC_CHANNEL_2
+      |                       ^~~~~~~~~~~~~~
+/home/shiv/esp/esp-idf/components/esp_common/include/esp_err.h:117:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  117 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:50:52: note: in expansion of macro 'SERVO_CHANNEL'
+   50 |     ESP_ERROR_CHECK(ledc_set_duty(SERVO_LEDC_MODE, SERVO_CHANNEL, target_duty));
+      |                                                    ^~~~~~~~~~~~~
+In file included from /home/shiv/esp/r2d2_main/main/r2d2_main.c:4:
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:53:14: error: 'TAG' undeclared (first use in this function)
+   53 |     ESP_LOGI(TAG, "Dome rotated to: %d degrees (Duty: %lu)", degree, target_duty);
+      |              ^~~
+/home/shiv/esp/esp-idf/components/log/include/esp_log.h:410:81: note: in definition of macro 'ESP_LOG_LEVEL'
+  410 |         if (level==ESP_LOG_ERROR )          { esp_log_write(ESP_LOG_ERROR,      tag, LOG_FORMAT(E, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                                 ^~~
+/home/shiv/esp/esp-idf/components/log/include/esp_log.h:342:38: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  342 | #define ESP_LOGI( tag, format, ... ) ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO,    tag, format, ##__VA_ARGS__)
+      |                                      ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:53:5: note: in expansion of macro 'ESP_LOGI'
+   53 |     ESP_LOGI(TAG, "Dome rotated to: %d degrees (Duty: %lu)", degree, target_duty);
+      |     ^~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c: In function 'app_main':
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:72:20: warning: unsigned conversion from 'int' to 'uint8_t' {aka 'unsigned char'} changes value from '-180' to '76' [-Woverflow]
+   72 |     set_dome_angle(-180);
+      |                    ^~~~
+In file included from /home/shiv/esp/r2d2_main/main/r2d2_main.c:4:
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:79:18: error: 'TAG' undeclared (first use in this function)
+   79 |         ESP_LOGI(TAG, "Heartbeat: Dadum");
+      |                  ^~~
+/home/shiv/esp/esp-idf/components/log/include/esp_log.h:410:81: note: in definition of macro 'ESP_LOG_LEVEL'
+  410 |         if (level==ESP_LOG_ERROR )          { esp_log_write(ESP_LOG_ERROR,      tag, LOG_FORMAT(E, format), esp_log_timestamp(), tag, ##__VA_ARGS__); } \
+      |                                                                                 ^~~
+/home/shiv/esp/esp-idf/components/log/include/esp_log.h:342:38: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  342 | #define ESP_LOGI( tag, format, ... ) ESP_LOG_LEVEL_LOCAL(ESP_LOG_INFO,    tag, format, ##__VA_ARGS__)
+      |                                      ^~~~~~~~~~~~~~~~~~~
+/home/shiv/esp/r2d2_main/main/r2d2_main.c:79:9: note: in expansion of macro 'ESP_LOGI'
+   79 |         ESP_LOGI(TAG, "Heartbeat: Dadum");
+      |         ^~~~~~~~
+cc1: some warnings being treated as errors
+ninja: build stopped: subcommand failed.
