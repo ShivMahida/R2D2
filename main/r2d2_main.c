@@ -16,8 +16,7 @@
 #include "esp_http_server.h"
 #include <sys/param.h>
 
-// Paste this right above your init_servo() function
-// Paste this right above your init_servo() function
+//Global constant string with mobile web layout
 static const char *index_html = 
 "<!DOCTYPE html><html><head>"
 "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">"
@@ -71,38 +70,42 @@ static const char *index_html =
 
 "</body></html>";
 
+//logging tag identifier for main module
 static const char* TAG = "R2D2_MAIN";
 
-#define SERVO_GOTO_PIN 8
+
+#define SERVO_GOTO_PIN 8                          //dome servo
 #define SERVO_LEDC_TIMER LEDC_TIMER_1
 #define SERVO_LEDC_MODE LEDC_LOW_SPEED_MODE
 #define SERVO_LEDC_DUTY_RES LEDC_TIMER_11_BIT
 #define SERVO_LEDC_FREQ 50
 #define SERVO_CHANNEL LEDC_CHANNEL_4
 
+//min max duty cycle for 0-180 degrees
 #define SERVO_MIN_DUTY 51
 #define SERVO_MAX_DUTY 256
 
-#define WHEELS_LEDC_MODE       LEDC_LOW_SPEED_MODE
+//motor driver pwm
+#define WHEELS_LEDC_MODE       LEDC_LOW_SPEED_MODE//
 #define WHEELS_LEDC_DUTY_RES   LEDC_TIMER_8_BIT   // 0 to 255 speed steps
-#define WHEELS_LEDC_FREQ       5000               // 5kHz PWM frequency (eliminates motor whine)
+#define WHEELS_LEDC_FREQ       5000               // 5kHz PWM frequency 
 
-// Left Motor (Motor A) Pin Allocations
+// Left Motor Pin Allocations
 #define GPIO_LEFT_INT1         1
 #define GPIO_LEFT_INT2         2
 #define LEDC_CHAN_LEFT_INT1    LEDC_CHANNEL_0
 #define LEDC_CHAN_LEFT_INT2    LEDC_CHANNEL_1
 
-// Right Motor (Motor B) Pin Allocations
+// Right Motor Pin Allocations
 #define GPIO_RIGHT_INT3        3
 #define GPIO_RIGHT_INT4        9
 #define LEDC_CHAN_RIGHT_INT3   LEDC_CHANNEL_2
 #define LEDC_CHAN_RIGHT_INT4   LEDC_CHANNEL_3
 
-static float g_current_angle = 90.0f; // Starts at center
-static float g_target_angle = 90.0f;  // Target destination
-static float g_degrees_per_step = 1.5f; // CONTROLS SPEED: Higher = Faster, Lower = Slower
-static uint32_t g_step_delay_ms = 20;  // CONTROLS SMOOTHNESS: Time between steps in ms
+static float g_current_angle = 90.0f; // Starts in middle
+static float g_target_angle = 90.0f; 
+static float g_degrees_per_step = 1.5f; // speed controller --> Higher = Faster, Lower = Slower
+static uint32_t g_step_delay_ms = 20;  // Time between steps in ms
 
 
 
@@ -168,13 +171,16 @@ void init_wheels(void) {
     ESP_LOGI("WHEELS", "Drive wheels initialized at 5kHz PWM resolution.");
 }
 
+//helper function to update pwm 
 void set_motor_channel_speed(ledc_channel_t channel, uint8_t speed) {
     ESP_ERROR_CHECK(ledc_set_duty(WHEELS_LEDC_MODE, channel, speed));
     ESP_ERROR_CHECK(ledc_update_duty(WHEELS_LEDC_MODE, channel));
 }
 
+
+//differential drive function
 void drive_wheels(int16_t left_speed, int16_t right_speed) {
-    // ---- Control Left Motor (A) ----
+    //Left Motor (A)
     if (left_speed >= 0) {
         if (left_speed > 255) left_speed = 255;
         set_motor_channel_speed(LEDC_CHAN_LEFT_INT1, (uint8_t)left_speed);
@@ -186,7 +192,7 @@ void drive_wheels(int16_t left_speed, int16_t right_speed) {
         set_motor_channel_speed(LEDC_CHAN_LEFT_INT2, (uint8_t)left_speed);
     }
 
-    // ---- Control Right Motor (B) ----
+    //Control Right Motor (B)
     if (right_speed >= 0) {
         if (right_speed > 255) right_speed = 255;
         set_motor_channel_speed(LEDC_CHAN_RIGHT_INT3, (uint8_t)right_speed);
@@ -199,21 +205,29 @@ void drive_wheels(int16_t left_speed, int16_t right_speed) {
     }
 }
 
+//translation function for target degree to pwm duty count
 void write_servo_angle(uint8_t degree)
 {
+    //dont let degree exceed 180
     if (degree>180) degree = 180;
 
+    //scales duty range
     uint32_t target_duty = SERVO_MIN_DUTY + ((degree*(SERVO_MAX_DUTY-SERVO_MIN_DUTY))/180);
     ESP_ERROR_CHECK(ledc_set_duty(SERVO_LEDC_MODE, SERVO_CHANNEL, target_duty));
     ESP_ERROR_CHECK(ledc_update_duty(SERVO_LEDC_MODE, SERVO_CHANNEL));
 
+    //print out angle to terminal
     ESP_LOGI(TAG, "Dome rotated to: %d degrees (Duty: %lu)", degree, target_duty);
 }
 
+//servo steps to incrementally move servo at a defined speed
 void servo_steps(void *pvParameters)
 {
+
     while(1)
     {
+
+        //until current angle is target angle, increment the angle by degrees per step
         if(g_current_angle != g_target_angle)
         {
             if(g_current_angle < g_target_angle)
@@ -231,10 +245,12 @@ void servo_steps(void *pvParameters)
             write_servo_angle((uint8_t)g_current_angle);
         }
 
+        //delay the servo steps by a delay amount
         vTaskDelay(pdMS_TO_TICKS(g_step_delay_ms));
     }
 }
 
+//get target degree and speed and define them into a target angle and degres pet step
 void set_dome_angle(uint8_t target_degree, float speed)
 {
     if (target_degree>180) target_degree = 180;
@@ -245,18 +261,25 @@ void set_dome_angle(uint8_t target_degree, float speed)
     ESP_LOGI(TAG, "Dome Angle %d, Speed: %.1f)", target_degree, speed);
 }
 
+//FreeRTOS task function that listens to text commands over USB serial terminal or web page
 void command_task(void *pvParameters) {
+
+    //character buffer
     char rx_buffer[128];
     int rx_index = 0; 
     
+    //print out possible commands that can be used in terminal or will be sent from web page
     ESP_LOGI(TAG, "Command interface ready.");
     ESP_LOGI(TAG, "Commands: 'drive <L> <R>', 'stop', 'dome <angle> <speed>', 'play <folder> <track> <vol>'");
 
+
+    //always polling
     while (1) {
         int c = getchar(); 
         
         if (c != EOF) { 
             
+            //check for new line or return meaning end of command
             if (c == '\n' || c == '\r') {
                 
                 if (rx_index > 0) { 
@@ -264,7 +287,7 @@ void command_task(void *pvParameters) {
                     
                     ESP_LOGI(TAG, "Executing: '%s'", rx_buffer);
 
-                    // --- PARSER LOGIC ---
+                    //PARSER LOGIC
                     int left, right, angle, folder, track, volume;
                     float speed; // Need a float for the servo speed
 
@@ -309,27 +332,30 @@ void command_task(void *pvParameters) {
     }
 }
 
-// 1. Sends the HTML page to the phone when it connects
+//HTTPS get request handler for root directory
 static esp_err_t root_get_handler(httpd_req_t *req) {
     httpd_resp_set_type(req, "text/html");
     return httpd_resp_send(req, index_html, HTTPD_RESP_USE_STRLEN);
 }
 
-// 2. Catches the hidden text commands from the phone
-// 2. Catches the hidden text commands from the phone
+//get handler for command strings from phone gui
 static esp_err_t cmd_get_handler(httpd_req_t *req) {
     char buf[100];
+    //check if request contains query parameters
     if (httpd_req_get_url_query_str(req, buf, sizeof(buf)) == ESP_OK) {
         char command_string[64];
+
+        //extract key value
         if (httpd_query_key_value(buf, "c", command_string, sizeof(command_string)) == ESP_OK) {
             
-            // Proper URL Decode to handle "%20" as spaces
             char decoded[64] = {0};
             int d = 0;
+
+            //decode url encoding sequence
             for(int i = 0; i < strlen(command_string); i++) {
                 if(command_string[i] == '%' && command_string[i+1] == '2' && command_string[i+2] == '0') {
                     decoded[d++] = ' ';
-                    i += 2; // Skip the "20"
+                    i += 2; 
                 } else if (command_string[i] == '+') {
                     decoded[d++] = ' ';
                 } else {
@@ -337,9 +363,10 @@ static esp_err_t cmd_get_handler(httpd_req_t *req) {
                 }
             }
 
+            //print decoded command
             ESP_LOGI(TAG, "Web Command Received: %s", decoded);
 
-            // --- PARSER LOGIC ---
+            //parse decoded into correct commands
             int left, right, angle, folder, track, volume;
             float speed;
 
@@ -352,7 +379,7 @@ static esp_err_t cmd_get_handler(httpd_req_t *req) {
     return httpd_resp_sendstr(req, "OK");
 }
 
-// 3. Starts up the actual web server on port 80
+//function to start embedded HTTP web server on port 80
 static httpd_handle_t start_webserver(void) {
     httpd_handle_t server = NULL;
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
@@ -367,6 +394,7 @@ static httpd_handle_t start_webserver(void) {
     return server;
 }
 
+//init wifi access point (AP) mode
 static void wifi_init_softap(void) {
     esp_netif_init();
     esp_event_loop_create_default();
@@ -393,6 +421,7 @@ static void wifi_init_softap(void) {
     ESP_LOGI(TAG, "Wi-Fi AP started. Connect to 'R2D2_WIFI' with password 'astromech'");
 }
 
+//main function
 void app_main(void)
 {
     // Initialize Non-Volatile Storage (Required for Wi-Fi to save its calibration data)
@@ -403,21 +432,22 @@ void app_main(void)
     }
     ESP_ERROR_CHECK(ret);
 
-    // 1. Boot up Network and Web Server
+    //Boot up Network and Web Server
     wifi_init_softap();
     start_webserver();
 
-    // 2. Initialize Hardware
+    //Initialize Hardware
     init_uart_df();
     init_servo();
     init_wheels();
 
     vTaskDelay(pdMS_TO_TICKS(1000)); 
 
-    // 3. Launch Background Tasks
+    //Launch Background Tasks
     xTaskCreate(servo_steps, "servo_pacer", 2048, NULL, 5, NULL);
     xTaskCreate(command_task, "command_listener", 4096, NULL, 5, NULL); // Keep this so you can still use the USB terminal too!
 
+    //to read the correct IP
     ESP_LOGI(TAG, "SYSTEM ONLINE. Go to http://192.168.4.1 on your phone.");
 
     while(1)
